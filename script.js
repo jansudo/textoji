@@ -4,11 +4,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const secretKeyEmbed = document.getElementById('secret-key-embed');
     const embedButton = document.getElementById('embed-button');
     const embedResult = document.getElementById('embed-result');
+    const copyButton = document.getElementById('copy-button');
 
     const emojiToDecode = document.getElementById('emoji-to-decode');
     const secretKeyDecode = document.getElementById('secret-key-decode');
     const decodeButton = document.getElementById('decode-button');
     const decodeResult = document.getElementById('decode-result');
+    const emojiContainer = document.getElementById('emoji-container');
+
+    const emojis = ['😀', '😂', '😍', '🤔', '😎', '😭', '😡', '👍', '👎', '❤️'];
+
+    emojis.forEach(emoji => {
+        const emojiElement = document.createElement('span');
+        emojiElement.textContent = emoji;
+        emojiElement.classList.add('emoji');
+        emojiElement.addEventListener('click', () => {
+            emojiInput.value = emoji;
+        });
+        emojiContainer.appendChild(emojiElement);
+    });
 
     embedButton.addEventListener('click', () => {
         const text = textToEmbed.value;
@@ -16,21 +30,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const secretKey = secretKeyEmbed.value;
 
         if (!text || !emoji || !secretKey) {
-            alert('Please fill in all fields for embedding.');
+            alert('Lütfen gerekli alanları doldurunuz.');
             return;
         }
 
         if (emoji.length > 2) { // Basic check for a single emoji
-            alert('Please enter a single emoji.');
+            alert('Lütfen tek bir emoji giriniz.');
             return;
         }
 
         try {
             const encryptedText = encrypt(text, secretKey);
             const resultEmoji = embedTextInEmoji(encryptedText, emoji);
-            embedResult.textContent = `Result: ${resultEmoji}`;
+            embedResult.textContent = `Sonuç: ${resultEmoji}`;
         } catch (error) {
-            alert(`Error embedding text: ${error.message}`);
+            alert(`Metin ekleme hatası: ${error.message}`);
         }
     });
 
@@ -39,16 +53,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const secretKey = secretKeyDecode.value;
 
         if (!emoji || !secretKey) {
-            alert('Please fill in all fields for decoding.');
+            alert('Lütfen gerekli alanları doldurunuz.');
             return;
         }
 
         try {
             const extractedText = extractTextFromEmoji(emoji);
             const decryptedText = decrypt(extractedText, secretKey);
-            decodeResult.textContent = `Decoded Text: ${decryptedText}`;
+            decodeResult.textContent = `Sonuç: ${decryptedText}`;
         } catch (error) {
-            alert(`Error decoding emoji: ${error.message}`);
+            alert(`Emoji çözme hatası: ${error.message}`);
+        }
+    });
+
+    copyButton.addEventListener('click', () => {
+        const textToCopy = embedResult.textContent.replace('Sonuç: ', '');
+        if (textToCopy) {
+            navigator.clipboard.writeText(textToCopy)
+                .then(() => alert('Kopyalandı!'))
+                .catch(err => alert('Kopyalama hatası: ' + err));
         }
     });
 
@@ -61,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const bytes = CryptoJS.AES.decrypt(encryptedText, secretKey);
         const originalText = bytes.toString(CryptoJS.enc.Utf8);
         if (!originalText) {
-            throw new Error('Decryption failed. Check the secret key.');
+            throw new Error('Çözme hatası. Şifre anahtarını kontrol ediniz.');
         }
         return originalText;
     }
@@ -84,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const hiddenChars = emojiWithText.match(zeroWidthRegex);
 
         if (!hiddenChars) {
-            throw new Error('No hidden text found.');
+            throw new Error('Gizli metin bulunamadı.');
         }
 
         const hiddenText = hiddenChars.join('');

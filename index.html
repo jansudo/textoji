@@ -11,18 +11,20 @@
     <div class="container">
         <h1>Textoji</h1>
         <div class="section">
-            <h2>Text to Emoji</h2>
-            <textarea id="text-to-embed" placeholder="Enter text to hide"></textarea>
-            <input type="text" id="emoji-input" placeholder="Enter an emoji">
-            <input type="password" id="secret-key-embed" placeholder="Enter secret key">
-            <button id="embed-button">Embed Text</button>
+            <h2>Metinden Emojiye</h2>
+            <textarea id="text-to-embed" placeholder="Gizlemek istediğiniz metni giriniz."></textarea>
+            <input type="text" id="emoji-input" placeholder="Mesaj gizlemek istediğiniz emojiyi giriniz.">
+            <div id="emoji-container"></div>
+            <input type="password" id="secret-key-embed" placeholder="Anahtar giriniz.">
+            <button id="embed-button">Metni Şifrele</button>
             <div class="result" id="embed-result"></div>
+            <button id="copy-button">Kopyala</button>
         </div>
         <div class="section">
-            <h2>Emoji to Text</h2>
-            <input type="text" id="emoji-to-decode" placeholder="Enter emoji with hidden text">
-            <input type="password" id="secret-key-decode" placeholder="Enter secret key">
-            <button id="decode-button">Decode Emoji</button>
+            <h2>Emojiden Metne</h2>
+            <input type="text" id="emoji-to-decode" placeholder="Mesajını çözmek istediğiniz emojiyi giriniz.">
+            <input type="password" id="secret-key-decode" placeholder="Anahtar giriniz.">
+            <button id="decode-button">Metni çöz</button>
             <div class="result" id="decode-result"></div>
         </div>
     </div>
